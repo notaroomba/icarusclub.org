@@ -5,8 +5,26 @@ import { Theme, ThemeUIProvider, Button, Box, Heading, Text } from "theme-ui";
 import ImageStrip from "../components/ImageStrip";
 import Image from "next/image";
 import ProfileCard from "../components/ProfileCard";
+import { useState } from "react";
+
+// Siempre en modo oscuro (fondo negro), sin importar el modo del sistema
+const darkTheme = {
+  ...theme,
+  config: {
+    initialColorModeName: "dark",
+    useColorSchemeMediaQuery: false,
+    useLocalStorage: false,
+  },
+  colors: {
+    ...theme.colors,
+    ...theme.colors.modes.dark,
+    modes: {},
+  },
+} as Theme;
 
 export default function Home() {
+  const [showPastLeaders, setShowPastLeaders] = useState(false);
+
   const scrollToAbout = () => {
     document
       .getElementById("about-section")
@@ -14,7 +32,7 @@ export default function Home() {
   };
 
   return (
-    <ThemeUIProvider theme={theme as Theme}>
+    <ThemeUIProvider theme={darkTheme}>
       {/* First Page - Hero Section */}
       <Box className="relative min-h-screen flex items-center justify-center text-white text-center px-4 overflow-hidden">
         {/* Background image */}
@@ -135,8 +153,8 @@ export default function Home() {
             <div className="flex w-full lg:w-1/2 justify-center items-center lg:justify-end lg:items-start">
               <div className="relative w-full h-full min-h-[300px] group-hover:scale-105 transition-transform duration-500">
                 <Image
-                  src="/icarus/scrapyard_leaders.png"
-                  alt="Icarus Club Leaders"
+                  src="/icarus/quienes_somos.jpg"
+                  alt="Equipo de Icarus Club"
                   fill
                   className="rounded-2xl shadow-2xl object-cover"
                   priority
@@ -396,69 +414,115 @@ export default function Home() {
             </Text>
           </Box>
 
-          {/* Team Members */}
-          <Box className="flex flex-wrap justify-center gap-8 lg:gap-20 pt-2 w-full">
+          {/* Líderes actuales */}
+          <Box className="flex flex-wrap justify-center gap-8 lg:gap-20 pt-8 w-full">
             <ProfileCard
-              imagePath="/leaders/nathan.png"
-              name="Nathan Alspaugh"
+              imagePath="/leaders/breyner.jpg"
+              name="Breyner Rojano"
               role="Club Leader"
-              instagram="https://instagram.com/notaroomba"
-              github="https://github.com/notaroomba"
-              linkedin="https://linkedin.com/in/notaroomba"
-              email="kg5inb1@hotmail.com"
-            />
-
-            <ProfileCard
-              imagePath="/leaders/juliana.png"
-              name="Juliana Taboada"
-              role="Co-Leader"
-              instagram="https://www.instagram.com/hubhop.bop"
-              email="julianatacas@gmail.com"
-            />
-
-            <ProfileCard
-              imagePath="/leaders/sojo.png"
-              name="Juan Pablo Sojo"
-              role="Co-Leader"
-              instagram="https://www.instagram.com/sojoo_oooo"
-              github="https://github.com/Sojoooo"
+              instagram="https://www.instagram.com/seikelomg"
+              github="https://github.com/notseikel"
+              email="contacto@icarusclub.org"
             />
 
             <ProfileCard
               imagePath="/leaders/francesca.png"
               name="Francesca Martinez"
-              role="Co-Leader"
+              role="Co-Leader & Artist"
               instagram="https://instagram.com/frandorturtles"
               github="https://github.com/frandorturtles"
               linkedin="http://linkedin.com/in/frandorturtles"
               email="mfrancesca@uninorte.edu.co"
             />
-
-            <ProfileCard
-              imagePath="/leaders/valeria.png"
-              name="Valeria Quintero"
-              role="Jefe de Prensa"
-              instagram="https://www.instagram.com/valequintero_j"
-            />
-
-            <ProfileCard
-              imagePath="/leaders/santiago.png"
-              name="Santiago Beltran"
-              role="Jefe de Logística"
-              github="https://github.com/sbeltranc"
-              email="sbeltranco08@gmail.com"
-            />
-
-            <ProfileCard
-              imagePath="/leaders/ashlee.png"
-              name="Ashlee Yin"
-              role="Embajadora"
-              instagram="https://www.instagram.com/ashlee_yin"
-              github="https://github.com/awangran"
-              email="inquiries.ayin@gmail.com"
-              linkedin="https://www.linkedin.com/in/ashlee-yin-romero-63204223a"
-            />
           </Box>
+
+          {/* Botón para ver los líderes anteriores */}
+          <Box className="flex justify-center pt-12">
+            <Button
+              variant="outlineLg"
+              onClick={() => setShowPastLeaders((v) => !v)}
+              aria-expanded={showPastLeaders}
+              className="text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full font-bold transition-all duration-300 hover:scale-105 cursor-pointer"
+            >
+              {showPastLeaders
+                ? "Ocultar líderes 2025-2026"
+                : "Ver líderes 2025-2026"}
+            </Button>
+          </Box>
+
+          {/* Líderes anteriores (2025-2026) */}
+          {showPastLeaders && (
+            <Box className="pt-12 w-full">
+              <Heading
+                as="h3"
+                className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center mb-10"
+              >
+                Líderes 2025-2026
+              </Heading>
+              <Box className="flex flex-wrap justify-center gap-8 lg:gap-20 w-full">
+                <ProfileCard
+                  imagePath="/leaders/nathan.png"
+                  name="Nathan Alspaugh"
+                  role="Club Leader"
+                  instagram="https://instagram.com/notaroomba"
+                  github="https://github.com/notaroomba"
+                  linkedin="https://linkedin.com/in/notaroomba"
+                  email="kg5inb1@hotmail.com"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/juliana.png"
+                  name="Juliana Taboada"
+                  role="Co-Leader"
+                  instagram="https://www.instagram.com/hubhop.bop"
+                  email="julianatacas@gmail.com"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/sojo.png"
+                  name="Juan Pablo Sojo"
+                  role="Co-Leader"
+                  instagram="https://www.instagram.com/sojoo_oooo"
+                  github="https://github.com/Sojoooo"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/francesca.png"
+                  name="Francesca Martinez"
+                  role="Co-Leader"
+                  instagram="https://instagram.com/frandorturtles"
+                  github="https://github.com/frandorturtles"
+                  linkedin="http://linkedin.com/in/frandorturtles"
+                  email="mfrancesca@uninorte.edu.co"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/valeria.png"
+                  name="Valeria Quintero"
+                  role="Jefe de Prensa"
+                  instagram="https://www.instagram.com/valequintero_j"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/santiago.png"
+                  name="Santiago Beltran"
+                  role="Jefe de Logística"
+                  github="https://github.com/sbeltranc"
+                  email="sbeltranco08@gmail.com"
+                />
+
+                <ProfileCard
+                  imagePath="/leaders/ashlee.png"
+                  name="Ashlee Yin"
+                  role="Embajadora"
+                  instagram="https://www.instagram.com/ashlee_yin"
+                  github="https://github.com/awangran"
+                  email="inquiries.ayin@gmail.com"
+                  linkedin="https://www.linkedin.com/in/ashlee-yin-romero-63204223a"
+                />
+              </Box>
+            </Box>
+          )}
         </Box>
       </Box>
 
@@ -607,3 +671,4 @@ export default function Home() {
     </ThemeUIProvider>
   );
 }
+
