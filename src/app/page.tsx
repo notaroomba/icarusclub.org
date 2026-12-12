@@ -422,7 +422,7 @@ export default function Home() {
               role="Club Leader"
               instagram="https://www.instagram.com/seikelomg"
               github="https://github.com/notseikel"
-              email="contacto@icarusclub.org"
+              email="seikelcontacto@gmail.com"
             />
 
             <ProfileCard
